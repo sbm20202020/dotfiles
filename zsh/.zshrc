@@ -104,3 +104,107 @@ export ZSH="$HOME/.oh-my-zsh"
 
 
 
+# Navigation rapide
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+alias ~='cd ~'
+alias -- -='cd -'                     # retour au répertoire précédent
+
+# Amélioration de ls
+alias ls='ls --color=auto'             # couleurs (si supportées)
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+alias tree='tree -C'                   # arborescence colorée
+
+# Commandes avec confirmation
+alias cp='cp -i'
+alias mv='mv -i'
+alias rm='rm -i'                       # demande confirmation avant suppression
+alias ln='ln -i'
+
+# mkdir avec parents
+alias mkdir='mkdir -p'
+
+# grep colorisé
+alias grep='grep --color=auto'
+alias egrep='egrep --color=auto'
+alias fgrep='fgrep --color=auto'
+
+# Afficher l'utilisation du disque
+alias df='df -h'
+alias du='du -h'
+alias dud='du -d 1 -h'                  # taille des dossiers du répertoire courant
+
+# Historique
+alias h='history'
+alias hg='history | grep'               # recherche dans l'historique
+
+# Recharger le shell
+alias reload='source ~/.bashrc'         # ou ~/.zshrc selon le shell
+
+# Faciliter les permissions
+alias mx='chmod +x'                      # rendre exécutable
+
+# Processus
+alias psa='ps auxf'
+alias psg='ps aux | grep -v grep | grep -i'  # cherche un processus
+
+# Sortie de session
+alias c='clear'
+alias q='exit'
+
+
+
+alias g='git'
+alias gs='git status'
+alias ga='git add'
+alias gaa='git add --all'
+alias gc='git commit -v'
+alias gcmsg='git commit -m'
+alias gco='git checkout'
+alias gb='git branch'
+alias gd='git diff'
+alias gl='git log --oneline --graph --all'
+alias gp='git push'
+alias gpl='git pull'
+alias gst='git status -sb'
+alias grm='git rm'
+alias grb='git rebase'
+alias grh='git reset HEAD'
+
+
+# Commandes de base
+alias d='docker'
+alias dc='docker compose'                # Docker Compose V2 (plugin)
+alias d-c='docker-compose'                # ancienne version standalone
+
+# Gestion des conteneurs
+alias dps='docker ps'                     # conteneurs actifs
+alias dpsa='docker ps -a'                  # tous les conteneurs
+alias dst='docker start'
+alias dsto='docker stop'
+alias drest='docker restart'
+alias drm='docker rm'                      # supprimer un conteneur
+alias drmi='docker rmi'                    # supprimer une image
+
+# Logs et exec
+alias dlogs='docker logs -f'                # suivre les logs d'un conteneur
+alias dex='docker exec -it'                 # exécuter une commande interactive
+
+# Images
+alias dim='docker images'
+alias dimg='docker images | grep'           # filtrer les images
+alias dbuild='docker build -t'              # construire une image
+
+# Nettoyage
+alias dprune='docker system prune -f'       # supprimer conteneurs/volumes/images inutilisés
+alias dpruneall='docker system prune -a -f' # nettoyage complet (attention)
+
+# Docker Compose (sous-commandes fréquentes)
+alias dcu='docker compose up -d'            # démarrer en arrière-plan
+alias dcd='docker compose down'             # arrêter et supprimer les conteneurs
+alias dcl='docker compose logs -f'          # logs de tous les services
+alias dce='docker compose exec'             # exec dans un service
+alias dcr='docker compose run --rm'         # lancer une commande ponctuelle
